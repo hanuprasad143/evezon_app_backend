@@ -81,7 +81,7 @@ const { HttpError } = require('./util');
 const realtime = require('./realtime');
 
 const app = express();
-if (config.trustProxy) app.set('trust proxy', config.trustProxy === 'true' ? 1 : config.trustProxy);
+if (config.trustProxy) app.set('trust proxy',1, config.trustProxy === 'true' ? 1 : config.trustProxy);
 app.disable('x-powered-by');
 app.use(cors({ origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',').map((s) => s.trim()) }));
 app.use(express.json({ limit: '100kb' }));
